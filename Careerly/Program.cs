@@ -35,7 +35,7 @@ builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 builder.Services.AddScoped<IEducationRepository, EducationRepository>();
 
 //Add DB connection
-builder.Services.AddDbContext<ModelsContext>(options =>options.UseSqlServer("Server=127.0.0.1,1433;Database=Careerly;User Id=SA;Password=SET_LOCALLY;MultipleActiveResultSets=true"));
+builder.Services.AddDbContext<ModelsContext>(options =>options.UseSqlServer("Server=127.0.0.1,1433;Database=Careerly;User Id=SA;Password=" + Environment.GetEnvironmentVariable("CAREERLY_DB_PASSWORD") + ";MultipleActiveResultSets=true"));
 
 //Add all controllers API
 builder.Services.AddControllers();
